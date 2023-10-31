@@ -1,6 +1,6 @@
-## Model-based representation of an Hodrick-Prescott filter
+### Model-based representation of an Hodrick-Prescott filter
 
-### Creation of the UCARIMA model corresponding to an Hodrick-Prescott filter
+#### Creation of the UCARIMA model corresponding to an Hodrick-Prescott filter
 
 Sum of an I2 and of a white noise 
 
@@ -12,7 +12,11 @@ hp_ucm<-function(lambda=1600){
 
   return (ucm)
 }
+```
+#### Estimation of the UCARIMA model by means of the Kalman smoother
+The first columns contain the smoothed states and the last ones contain their standard deviations
 
+```R
 ucm_estimate<-function(x, ucm, stdev=TRUE){
   jucm<-rjd3toolkit:::.r2jd_ucarima(ucm)
   jcmps<-rJava::.jcall("jdplus/toolkit/base/r/arima/UcarimaModels", "Ljdplus/toolkit/base/api/math/matrices/Matrix;", "estimate",
@@ -32,6 +36,10 @@ hp_estimate<-function(s, lambda=1600, saSpec=NULL, useTrend=TRUE){
   return (list(options=c(lambda=lambda, trend=useTrend, sa=saSpec), sa=sa, hp=rslt))
 }
 
+```
+#### Example
+
+``` R
 s<-log(rjd3toolkit::ABS$X0.2.05.10.M)
 q<-hp_estimate(s, lambda = 120000, saSpec = "rsa0")
 plot(q$hp[,2], type='h', ylab="cycle")
@@ -40,7 +48,7 @@ legend("topleft", inset=.1, legend=c( "raw", "trend", "tc"), col=c('lightgray', 
 
 ```
 
-The raw series, its trend-cycle and the long trend are displayed in the following chart
+The raw series, its trend-cycle and the long-term trend are displayed in the following chart
 
 
 ![hp](https://github.com/rjdemetra/rjd3toolkit/assets/8858782/0e425e81-8dd1-486a-a901-d4e9dd841d52)
